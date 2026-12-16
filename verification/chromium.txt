@@ -1,0 +1,18 @@
+Built 19 cached resources, 6236 ayahs, 604 pages, revision aa10e67ec9117f9a
+Chromium 159.0.8154.107
+PASS control pages, loaded font, RTL, numbering and basmalah
+PASS word/marker selection, deselect, multiple, range, exact clipboard and bookmarks after reload
+PASS 14 themes and typography persistence
+PASS verified actual Amiri Quran glyph font through Chrome DevTools
+PASS real CDP touch input: pinch in/out, reset and swipe in both directions
+PASS continuous scrolling, bounded page window and reading-position restore
+PASS chapter search, page 604 and page bounds
+PASS 15 geometric checks across phone, rotated phone, tablet, desktop and largest size
+PASS offline reload, navigation, font and corpus via active Service Worker
+PASS desktop screenshots from production build
+PASS v1 migration and vertical→horizontal→vertical position on page 282; permanent controls, rotation, compact toggle
+PASS custom width, four margins, spacing, line presets, RTL alignment and enforced custom pinch limit
+PASS custom theme, contrast rejection, persistence, position opt-out and reset without deleting bookmarks
+PASS five distinct configuration paths in desktop reader; actual widths 550/720/1000/1045/840
+PASS 4× CPU mobile Chromium scroll soak; maximum 8 mounted pages, current 18 / 604
+PASS installed cache v1.0.0 → v1.1.0 on same origin → offline reload with migrated preferences

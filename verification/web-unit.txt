@@ -1,0 +1,20 @@
+✔ official downloads are the pinned bytes and generated corpus is deterministic (26.810029ms)
+✔ every upstream ayah record round-trips without Unicode normalization (35.481067ms)
+✔ control pages: seven and five; opening is part of 1:1, separate from 2:1 (0.424597ms)
+✔ all 604 pages and 30 juz cover a strictly ordered corpus (1.185616ms)
+✔ selection supports single, toggle, sorted multi-select and bidirectional range across pages (0.428086ms)
+✔ prefs validate types and persist settings and bookmarks (1.580372ms)
+✔ oval lines preserve coverage and keep widest line in the interior (1.75559ms)
+✔ 240 deterministic varied narrow and wide layouts never overflow (87.66824ms)
+✔ audio contract does not invent or silently skip tracks (0.414705ms)
+✔ 14 presets meet contrast targets for reading, chrome and selected ayahs (1.840493ms)
+✔ all five width modes, mobile defaults, custom clamps and margins (0.498401ms)
+✔ v1 bookmarks/preferences migrate and corrupt anchors cannot break startup (0.287874ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.085714

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173a34">
+<meta name="description" content="Офлайн-читалка Корана. Арабский текст, закладки и настройки чтения.">
+<title>Quran Reader — Чтение Корана</title>
+<link rel="icon" type="image/png" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./src/style.css">
+<link rel="preload" as="font" href="./assets/amiri-quran.ttf" type="font/ttf" crossorigin>
+<script type="module" src="./src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#read">К чтению</a>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Quran Reader, главная">
+    <img src="./assets/icon-192.png" width="38" height="38" alt="">
+    <span><strong>Quran Reader</strong><small>АРАБСКИЙ ТЕКСТ • ХАФС</small></span>
+  </a>
+  <nav class="head-buttons" aria-label="Меню">
+    <button id="open-index" aria-label="Содержание" title="Суры и страницы"><span aria-hidden="true">☰</span><span class="responsive"> Содержание</span></button>
+    <button id="open-settings" aria-label="Настройки чтения" title="Настройки чтения"><span aria-hidden="true">Aa</span><span class="responsive"> Настройки</span></button>
+  </nav>
+</header>
+<main class="workspace" id="read" tabindex="-1">
+  <aside class="rail" aria-label="Быстрые переходы">
+    <p class="eyebrow">ЧИТАТЕЛЬСКАЯ</p>
+    <h1>Коран</h1>
+    <p class="description">Текст Утмани. Касайтесь слов или медальонов, чтобы выбрать аят.</p>
+    <div class="rail-links">
+      <button id="rail-chapters">Все суры <span>114</span></button>
+      <button id="rail-saved">Закладки <span id="saved-count">0</span></button>
+    </div>
+    <div class="rule"></div>
+    <p class="eyebrow">ПОЗИЦИЯ ЧТЕНИЯ</p>
+    <strong id="rail-position">Страница 1 / 604</strong>
+    <progress id="progress" aria-label="Положение в Коране" max="604" value="1"></progress>
+    <div class="rail-note"><span aria-hidden="true">◇</span> <span>Данные <a href="https://tanzil.net/download/" rel="noreferrer">Tanzil</a><br>Шрифт Amiri Quran</span></div>
+  </aside>
+  <section class="reading">
+    <div id="reading-viewport" tabindex="0" aria-label="Прокрутка чтения"><div class="context"><span id="location-label">МЕДИНСКИЙ МУСХАФ</span><span id="offline">Подготовка…</span></div>
+    <div id="reader" tabindex="-1" aria-label="Текст Корана"><p class="load">Загрузка Корана…</p></div>
+    <footer><a href="https://tanzil.net/download/" rel="noreferrer">Текст: Tanzil Uthmani 1.1</a><span>·</span><span>Шрифт: Amiri Quran · SIL OFL 1.1</span></footer>
+    </div>
+    <div class="tools">
+      <div id="selection-tools" hidden aria-label="Выбранные аяты">
+        <span id="selection-count" aria-live="polite"></span>
+        <button id="range" type="button" aria-pressed="false" title="После нажатия выберите конец диапазона">Диапазон</button>
+        <button id="bookmark" type="button">В закладки</button>
+        <button id="copy" type="button">Копировать</button>
+        <button id="clear" type="button">Снять</button>
+        <span class="audio">Аудио пока недоступно</span>
+      </div>
+      <nav class="essential-nav" aria-label="Режим и настройки чтения">
+        <button id="mode-toggle" type="button" aria-pressed="false" aria-label="Режим чтения: страницы">▤ <span>Страницы</span></button>
+        <button id="active-chapter" type="button" aria-label="Текущая сура и содержание">Сура · 1</button>
+        <button id="quick-settings" type="button" aria-label="Быстрые настройки">Aa</button>
+        <button id="minimal-toggle" type="button" aria-pressed="false" aria-label="Скрыть дополнительные кнопки" title="Скрыть дополнительные кнопки">−</button>
+      </nav>
+      <nav class="page-nav" aria-label="Страницы">
+        <button id="previous" type="button"><span aria-hidden="true">←</span> <span>Назад</span></button>
+        <button id="page-jump" type="button" aria-label="Перейти к странице">1 <span>/ 604</span></button>
+        <button id="next" type="button"><span>Далее</span> <span aria-hidden="true">→</span></button>
+      </nav>
+    </div>
+
+  </section>
+</main>
+<dialog id="index-dialog" aria-labelledby="index-title">
+  <div class="dialog-head"><h2 id="index-title">Содержание</h2><form method="dialog"><button aria-label="Закрыть содержание">×</button></form></div>
+  <form id="jump-form"><label>Страница 1—604 <input id="jump-number" type="number" min="1" max="604" required inputmode="numeric"></label><button type="submit">Перейти</button></form>
+  <div class="dialog-tabs" aria-label="Раздел содержания">
+    <button id="index-chapters" aria-pressed="true">Суры</button>
+    <button id="index-saved" aria-pressed="false">Закладки</button>
+  </div>
+  <label class="search-label">Поиск суры<input id="search" type="search" placeholder="Название или номер"></label>
+  <div id="index-results"></div>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-chrome"><div class="dialog-head"><div><p class="eyebrow">ЧИТАТЕЛЬСКАЯ</p><h2 id="settings-title">Настройки чтения</h2></div><form method="dialog"><button aria-label="Закрыть настройки">×</button></form></div>
+  <nav id="setting-tabs" aria-label="Разделы настроек">
+    <button type="button" data-tab="reading" aria-pressed="true">Чтение</button>
+    <button type="button" data-tab="layout">Макет</button>
+    <button type="button" data-tab="type">Текст</button>
+    <button type="button" data-tab="theme">Темы</button>
+    <button type="button" data-tab="general">Общие</button>
+  </nav></div>
+  <div id="settings-preview" class="settings-preview">
+    <span>ПРЕДПРОСМОТР</span><div id="preview-arabic" dir="rtl" lang="ar"><span id="preview-text"></span> <span class="sample-marker" aria-hidden="true">١</span></div><small id="layout-preview-label"></small>
+  </div>
+  <section data-panel="reading">
+    <fieldset><legend>Режим чтения</legend><div class="themes" id="directions">
+      <button type="button" data-direction="horizontal">Страницы</button>
+      <button type="button" data-direction="vertical">Прокрутка</button>
+    </div></fieldset>
+    <p class="hint">В режиме страниц свайп влево открывает следующую. В непрерывном режиме прокручивай текст вниз.</p>
+    <label class="check"><input type="checkbox" id="minimal"> Скрыть дополнительные кнопки</label>
+  </section>
+  <section data-panel="layout" hidden>
+    <label class="field">Ширина <select id="width-mode"><option value="auto">Авто (на телефоне: на всю ширину)</option><option value="compact">Compact · компактно</option><option value="comfortable">Comfortable · комфортно</option><option value="wide">Wide · широко</option><option value="full">Full Width · на всю ширину</option><option value="custom">Custom · своя ширина</option></select></label>
+    <div id="custom-width-controls">
+      <label class="setting">Ширина в процентах <output for="width-percent"></output><input id="width-percent" type="range" min="60" max="100"></label>
+      <label class="setting">Предел на планшете и ПК <output for="width-max"></output><input id="width-max" type="range" min="400" max="1600" step="20"></label>
+    </div>
+    <label class="field">Поля <select id="margin-mode"><option value="small">Малые</option><option value="medium">Средние</option><option value="large">Большие</option><option value="custom">Свои</option></select></label>
+    <div id="custom-margin-controls">
+      <label class="setting">Слева <output for="margin-left"></output><input id="margin-left" type="range" min="0" max="54"></label>
+      <label class="setting">Справа <output for="margin-right"></output><input id="margin-right" type="range" min="0" max="54"></label>
+      <label class="setting">Сверху <output for="margin-top"></output><input id="margin-top" type="range" min="0" max="72"></label>
+      <label class="setting">Снизу <output for="margin-bottom"></output><input id="margin-bottom" type="range" min="0" max="72"></label>
+    </div>
+    <label class="field">Между страницами в прокрутке <select id="gap-mode"><option value="none">Без зазора</option><option value="small">Малый</option><option value="medium">Средний</option><option value="large">Большой</option><option value="custom">Свой</option></select></label>
+    <label class="setting" id="custom-gap-control">Зазор <output for="page-gap"></output><input id="page-gap" type="range" min="0" max="72"></label>
+  </section>
+  <section data-panel="type" hidden>
+    <label class="setting">Размер арабского текста <output id="font-value" for="font-size"></output><input type="range" id="font-size" min="22" max="62" step="1"></label>
+    <label class="field">Межстрочный интервал <select id="line-mode"><option value="compact">Компактный</option><option value="normal">Обычный</option><option value="relaxed">Свободный</option><option value="custom">Свой</option></select></label>
+    <label class="setting" id="custom-line-control">Пользовательский интервал <output id="line-value" for="line-height"></output><input type="range" id="line-height" min="1.45" max="2.6" step="0.01"></label>
+    <label class="field">Выравнивание <select id="alignment"><option value="center">По центру</option><option value="right">Справа</option><option value="left">Слева</option></select></label>
+    <label class="setting">Минимальный масштаб <output for="zoom-min"></output><input type="range" id="zoom-min" min=".65" max="1" step=".05"></label>
+    <label class="setting">Максимальный масштаб <output for="zoom-max"></output><input type="range" id="zoom-max" min="1" max="3" step=".05"></label>
+    <button id="zoom-reset" type="button">Сбросить масштаб</button>
+    <p class="hint">Два пальца меняют масштаб. Двойное касание вне аята сбрасывает его.</p>
+  </section>
+  <section data-panel="theme" hidden>
+    <fieldset><legend>Галерея тем</legend><div id="themes" class="theme-gallery"></div></fieldset>
+    <fieldset><legend>Своя тема</legend>
+      <div id="custom-colors" class="color-grid">
+        <label>Фон <input type="color" data-color="bg"></label>
+        <label>Бумага <input type="color" data-color="paper"></label>
+        <label>Текст <input type="color" data-color="ink"></label>
+        <label>Медальон <input type="color" data-color="mark"></label>
+        <label>Декор <input type="color" data-color="decor"></label>
+        <label>Панель <input type="color" data-color="nav"></label>
+      </div>
+      <p id="theme-contrast" class="hint" aria-live="polite"></p>
+      <button id="apply-custom" type="button">Применить свою тему</button>
+      <button id="reset-theme" type="button">Сбросить тему</button>
+    </fieldset>
+  </section>
+  <section data-panel="general" hidden>
+    <label class="check"><input type="checkbox" id="save-position"> Помнить место после перезапуска</label>
+    <button id="reset-settings" type="button">Сбросить настройки</button>
+    <p class="hint">Закладки и текущее место не удаляются.</p>
+    <button id="install" type="button" hidden>Установить приложение</button>
+  </section>
+</dialog>
+<dialog id="copy-dialog" aria-labelledby="copy-title">
+  <div class="dialog-head"><h2 id="copy-title">Текст аятов</h2><form method="dialog"><button aria-label="Закрыть копирование">×</button></form></div>
+  <textarea id="copy-text" readonly dir="rtl" lang="ar" aria-label="Выбранный арабский текст"></textarea>
+</dialog>
+<p id="announcement" class="sr" role="status"></p>
+</body>
+</html>

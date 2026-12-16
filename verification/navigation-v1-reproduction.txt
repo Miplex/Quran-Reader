@@ -1,0 +1,7 @@
+Verified on 1.0.0, page 282: {
+  scrollY: 1944,
+  settingsBottom: -1887.21875,
+  bottomToolbarTop: 4567.5,
+  viewport: 826,
+  position: 'relative'
+}

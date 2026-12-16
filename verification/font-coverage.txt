@@ -1,0 +1,4 @@
+Font: Amiri Quran
+Ayahs: 6236
+Distinct codepoints including space: 70
+Missing cmap entries: 0

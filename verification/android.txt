@@ -1,0 +1,10 @@
+20 production resources match; bridge uses bundled files
+4775114 bytes; SHA-256 f4d77b45c5433cfc073b8991dcf665b91aa193128bfbd5704c2350093041fc85
+package: name='app.quranreader.pwa.preview11' versionCode='2' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+application-label:'Quran Reader 1.1 Preview'
+Verified using v2 scheme (APK Signature Scheme v2): true
+Signer #1 certificate SHA-256 digest: 433b711935b95738862f41c6b02a68ca55a176230ca48a1e55494fdc850b9814
+JVM: 2 passed. Lint: 0 errors; 31 warnings.
+APK zipalign verified. Device test compiled but not run. Previous Preview signer differs; parallel appId used.

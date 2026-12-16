@@ -1,0 +1,14 @@
+[
+  {
+    "chapter": 1,
+    "exact": 3,
+    "verified": 7,
+    "snapshot": "one"
+  },
+  {
+    "chapter": 2,
+    "exact": 1,
+    "verified": 5,
+    "snapshot": "two"
+  }
+]
